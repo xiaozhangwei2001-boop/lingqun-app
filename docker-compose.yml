@@ -1,0 +1,23 @@
+services:
+  lingqun:
+    build:
+      context: .
+      args:
+        # 国内服务器默认走淘宝镜像加速，海外构建可改为 https://registry.npmjs.org
+        NPM_REGISTRY: https://registry.npmmirror.com
+    container_name: lingqun
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      # 首次初始化密钥（至少 24 位随机字符；留空则自动生成并保存在 ./data/.setup-secret）
+      SETUP_SECRET: "${SETUP_SECRET:-}"
+      # 公网访问请配置你的 HTTPS 域名（例如 https://chat.example.com）；留空则自动兼容本机与局域网 IP 访问
+      LINGQUN_PUBLIC_URL: "${LINGQUN_PUBLIC_URL:-}"
+      LINGQUN_ALLOW_LAN_HTTP: "${LINGQUN_ALLOW_LAN_HTTP:-1}"
+      # 允许访问本机/局域网模型（如 Ollama、私有 Dify、FastGPT）
+      LINGQUN_ALLOW_LOCAL_BRIDGES: "${LINGQUN_ALLOW_LOCAL_BRIDGES:-1}"
+    volumes:
+      - ./data:/app/data

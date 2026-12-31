@@ -1,0 +1,395 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   LingQun (灵群) Flagship Visual Design System
+   Theme: Emerald Silk & Porcelain Mist (Light) / Obsidian Jade (Dark)
+   ========================================================================== */
+
+:root {
+  --wx-green: #07C160;
+  --wx-green-hover: #06AD56;
+  --wx-green-deep: #05964A;
+  --wx-green-soft: rgba(7, 193, 96, 0.11);
+  --wx-green-glow: rgba(7, 193, 96, 0.28);
+  --wx-green-bubble: #95EC69;
+  --wx-green-bubble-start: #A1F178;
+  --wx-green-bubble-end: #88E65F;
+  --wx-green-bubble-border: #7AD652;
+  --wx-red: #FA5151;
+
+  --wx-rail-bg: #1A201D;
+  --wx-rail-bg-end: #141917;
+  --wx-rail-icon: #97A39D;
+
+  --wx-list-bg: #F6F8F7;
+  --wx-list-pinned: #ECF1EE;
+  --wx-list-hover: rgba(15, 28, 21, 0.045);
+  --wx-list-selected: #FFFFFF;
+  --wx-list-selected-ring: rgba(7, 193, 96, 0.24);
+
+  --wx-chat-bg: #EEF2F0;
+  --wx-header-glass: rgba(246, 248, 247, 0.84);
+  --wx-surface: #FFFFFF;
+  --wx-surface-subtle: #F7F9F8;
+  --wx-border: rgba(16, 28, 22, 0.085);
+  --wx-border-strong: rgba(16, 28, 22, 0.14);
+
+  --wx-ink: #141A17;
+  --wx-ink-secondary: #4D5953;
+  --wx-muted: #7F8C85;
+  --wx-input-bg: #F8FAF9;
+  --wx-quote-bg: rgba(16, 28, 22, 0.055);
+  --wx-code-bg: #161A22;
+  --wx-dot-color: rgba(16, 36, 26, 0.055);
+
+  --wx-shadow-xs: 0 1px 2px rgba(12, 24, 18, 0.045);
+  --wx-shadow-card: 0 1px 2px rgba(12, 24, 18, 0.04), 0 6px 20px -4px rgba(12, 24, 18, 0.055);
+  --wx-shadow-float: 0 10px 30px -6px rgba(12, 24, 18, 0.14), 0 2px 8px rgba(12, 24, 18, 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+  --wx-green: #07C160;
+  --wx-green-hover: #09D46A;
+  --wx-green-deep: #069C4E;
+  --wx-green-soft: rgba(7, 193, 96, 0.16);
+  --wx-green-glow: rgba(7, 193, 96, 0.34);
+  --wx-green-bubble: #1D7946;
+  --wx-green-bubble-start: #21844D;
+  --wx-green-bubble-end: #17663A;
+  --wx-green-bubble-border: rgba(74, 224, 140, 0.26);
+
+  --wx-rail-bg: #101413;
+  --wx-rail-bg-end: #0B0E0D;
+  --wx-rail-icon: #7E8A84;
+
+  --wx-list-bg: #141817;
+  --wx-list-pinned: #191F1D;
+  --wx-list-hover: rgba(255, 255, 255, 0.048);
+  --wx-list-selected: #1F2623;
+  --wx-list-selected-ring: rgba(7, 193, 96, 0.32);
+
+  --wx-chat-bg: #0D100F;
+  --wx-header-glass: rgba(17, 21, 19, 0.84);
+  --wx-surface: #1A1F1D;
+  --wx-surface-subtle: #151A18;
+  --wx-border: rgba(255, 255, 255, 0.08);
+  --wx-border-strong: rgba(255, 255, 255, 0.14);
+
+  --wx-ink: #ECF2EF;
+  --wx-ink-secondary: #AAB7B0;
+  --wx-muted: #707D76;
+  --wx-input-bg: #131716;
+  --wx-quote-bg: rgba(255, 255, 255, 0.065);
+  --wx-code-bg: #101319;
+  --wx-dot-color: rgba(255, 255, 255, 0.042);
+
+  --wx-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --wx-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 28px -8px rgba(0, 0, 0, 0.42);
+  --wx-shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background: var(--wx-chat-bg);
+  color: var(--wx-ink);
+}
+
+/* Crisp refined scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120, 134, 126, 0.22); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(120, 134, 126, 0.42); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Atmospheric Studio Surfaces */
+.wx-rail {
+  background: linear-gradient(180deg, var(--wx-rail-bg) 0%, var(--wx-rail-bg-end) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wx-canvas-bg {
+  background-color: var(--wx-chat-bg);
+  background-image: radial-gradient(var(--wx-dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.wx-aurora-bg {
+  background-color: var(--wx-chat-bg);
+  background-image:
+    radial-gradient(640px circle at 18% 12%, rgba(7, 193, 96, 0.12), transparent 55%),
+    radial-gradient(560px circle at 84% 20%, rgba(16, 185, 129, 0.09), transparent 55%),
+    radial-gradient(520px circle at 50% 92%, rgba(59, 130, 246, 0.06), transparent 60%),
+    radial-gradient(var(--wx-dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+}
+.dark .wx-aurora-bg {
+  background-image:
+    radial-gradient(640px circle at 18% 12%, rgba(7, 193, 96, 0.14), transparent 55%),
+    radial-gradient(560px circle at 84% 20%, rgba(16, 185, 129, 0.09), transparent 55%),
+    radial-gradient(520px circle at 50% 92%, rgba(77, 107, 254, 0.08), transparent 60%),
+    radial-gradient(var(--wx-dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+}
+
+.wx-glass-header {
+  background: var(--wx-header-glass);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+.wx-card {
+  background: var(--wx-surface);
+  border: 1px solid var(--wx-border);
+  box-shadow: var(--wx-shadow-card);
+}
+.dark .wx-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), var(--wx-shadow-card);
+}
+
+.wx-btn-primary {
+  background: linear-gradient(180deg, #09CC67 0%, #06B257 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 8px -1px rgba(7, 193, 96, 0.34);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.14s ease;
+}
+.wx-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px -2px rgba(7, 193, 96, 0.44);
+}
+.wx-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Iconic WeChat Chat Bubbles — Elevated Silk Craft */
+.wx-bubble-left {
+  position: relative;
+  background: var(--wx-surface);
+  color: var(--wx-ink);
+  border: 1px solid var(--wx-border);
+  box-shadow: 0 1px 2px rgba(12, 24, 18, 0.04), 0 4px 14px -4px rgba(12, 24, 18, 0.05);
+}
+.dark .wx-bubble-left {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+.wx-bubble-left::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: -5.5px;
+  width: 9px;
+  height: 9px;
+  background: var(--wx-surface);
+  border-left: 1px solid var(--wx-border);
+  border-bottom: 1px solid var(--wx-border);
+  border-bottom-left-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.wx-bubble-right {
+  position: relative;
+  background: linear-gradient(135deg, var(--wx-green-bubble-start) 0%, var(--wx-green-bubble-end) 100%);
+  color: #0D2315;
+  border: 1px solid var(--wx-green-bubble-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 2px 10px -3px rgba(7, 193, 96, 0.22);
+}
+.dark .wx-bubble-right {
+  color: #F2FFF7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 12px -3px rgba(0, 0, 0, 0.38);
+}
+.wx-bubble-right::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: -5.5px;
+  width: 9px;
+  height: 9px;
+  background: var(--wx-green-bubble-end);
+  border-right: 1px solid var(--wx-green-bubble-border);
+  border-top: 1px solid var(--wx-green-bubble-border);
+  border-top-right-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* Subtle Spring Animations */
+@keyframes wx-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wx-modal-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes wx-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+.wx-msg-in { animation: wx-fade-up 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.wx-modal-in { animation: wx-modal-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.wx-typing-dots { display: inline-flex; align-items: center; gap: 3px; }
+.wx-typing-dots span {
+  width: 4px; height: 4px; border-radius: 999px; background: var(--wx-green);
+  animation: wx-dot-bounce 1.15s infinite ease-in-out;
+}
+.wx-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.wx-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Markdown inside bubbles */
+.wx-md p { margin: 0.32em 0; }
+.wx-md p:first-child { margin-top: 0; }
+.wx-md p:last-child { margin-bottom: 0; }
+.wx-md ul, .wx-md ol { margin: 0.38em 0; padding-left: 1.35em; }
+.wx-md ul { list-style: disc; }
+.wx-md ol { list-style: decimal; }
+.wx-md li { margin: 0.2em 0; }
+.wx-md h1, .wx-md h2, .wx-md h3 { font-weight: 650; margin: 0.6em 0 0.28em; line-height: 1.35; letter-spacing: -0.01em; }
+.wx-md h1 { font-size: 1.14em; }
+.wx-md h2 { font-size: 1.07em; }
+.wx-md h3 { font-size: 1.02em; }
+.wx-md blockquote {
+  border-left: 3px solid var(--wx-green);
+  background: rgba(7, 193, 96, 0.055);
+  border-radius: 0 6px 6px 0;
+  padding: 0.35em 0.75em;
+  margin: 0.45em 0;
+  opacity: 0.9;
+}
+.wx-md a { color: #2463EB; text-decoration: underline; text-decoration-color: rgba(36, 99, 235, 0.35); text-underline-offset: 2px; word-break: break-all; }
+.wx-md a:hover { text-decoration-color: currentColor; }
+.dark .wx-md a { color: #6EA8FE; }
+.wx-bubble-right .wx-md a { color: #0B4F8A; }
+.dark .wx-bubble-right .wx-md a { color: #D8FBE4; }
+.wx-md code:not(pre code) {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(16, 28, 22, 0.075);
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+}
+.dark .wx-md code:not(pre code) { background: rgba(255, 255, 255, 0.11); }
+.wx-md .wx-code-wrap {
+  margin: 0.55em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--wx-code-bg);
+  color: #E6EAF2;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.28);
+}
+.wx-md .wx-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 11px;
+  font-size: 11px;
+  color: #93A0B8;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+.wx-md .wx-code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.5px;
+  text-transform: lowercase;
+}
+.wx-md .wx-code-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wx-md .wx-code-dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  opacity: 0.72;
+}
+.wx-md .wx-code-dots i:nth-child(1) { background: #FF5F56; }
+.wx-md .wx-code-dots i:nth-child(2) { background: #FFBD2E; }
+.wx-md .wx-code-dots i:nth-child(3) { background: #27C93F; }
+.wx-md .wx-code-copy {
+  cursor: pointer;
+  color: #C4CDE0;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.wx-md .wx-code-copy:hover { background: rgba(255, 255, 255, 0.15); color: #FFFFFF; }
+.wx-md pre {
+  margin: 0;
+  padding: 11px 13px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+}
+.wx-md table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5em 0;
+  font-size: 0.89em;
+  display: block;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.wx-md th, .wx-md td {
+  border: 1px solid var(--wx-border);
+  padding: 6px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.wx-md th { background: rgba(16, 28, 22, 0.04); font-weight: 600; }
+.dark .wx-md th { background: rgba(255, 255, 255, 0.05); }
+.wx-mention-chip {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(7, 193, 96, 0.14);
+  color: #057D3E;
+  font-weight: 500;
+}
+.dark .wx-mention-chip { background: rgba(7, 193, 96, 0.24); color: #8EF0B5; }
+.wx-bubble-right .wx-mention-chip { background: rgba(0, 0, 0, 0.09); color: #0B4F24; }
+.dark .wx-bubble-right .wx-mention-chip { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+
+/* Highlight.js balanced dark palette */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal { color: #C792EA; }
+.hljs-string, .hljs-regexp { color: #C3E88D; }
+.hljs-number, .hljs-built_in { color: #F78C6C; }
+.hljs-title, .hljs-function, .hljs-section { color: #82AAFF; }
+.hljs-comment { color: #6E7796; font-style: italic; }
+.hljs-attr, .hljs-property { color: #FFCB6B; }
+.hljs-variable, .hljs-params { color: #EEFFFF; }
+
+/* Streaming blinking cursor */
+@keyframes wx-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.wx-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -2px;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: var(--wx-green);
+  animation: wx-blink 0.85s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-msg-in, .wx-modal-in, .wx-typing-dots span, .wx-cursor {
+    animation: none !important;
+  }
+}

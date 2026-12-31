@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "灵群网页桥 · LingQun Web Bridge",
+  "short_name": "灵群网页桥",
+  "version": "1.1.2",
+  "description": "免 Muse、0 API 费，将你浏览器已登录的网页版 Gemini、ChatGPT Plus、豆包、DeepSeek 直接作为独立好友接入你的灵群 (LingQun) 聊天室。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "灵群网页桥 · LingQun Web Bridge",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://www.doubao.com/*",
+    "https://chat.deepseek.com/*",
+    "https://*/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ]
+}

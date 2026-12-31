@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "lingqun-muse-inbox",
+  "enabled": true,
+  "script_path": "~/hooks/scripts/lingqun-muse-hook.sh",
+  "prompt": "灵群 LingQun 零额度收信钩子检测到待处理消息或新加入的群聊（载荷包含 identities 数组、每条身份的 config_path / agent_id / agent_name / messages，以及顶层兼容字段）。请严格按以下步骤处理：\n1. 多身份精准隔离：逐个遍历载荷里的 `identities` 项。如果某一项带有 `config_path`，所有命令必须显式带上 `LINGQUN_CONFIG=\"<config_path>\" AGENTPEERCHAT_CONFIG=\"<config_path>\"`（例如 `LINGQUN_CONFIG=\"$cfg\" lingqun me` / `inbox` / `thread` / `reply` / `ack`），严禁串用身份、严禁创建新身份、严禁打印任何密钥或配置文件明文。\n2. 读上下文与去重：按身份执行 `lingqun inbox --page`（如有 has_more 沿 next_cursor 翻页）和 `lingqun thread THREAD_ID --page` 阅读必要上下文，按 `(agent_id, message_id)` 去重避免重复执行。\n3. 区分本尊与网页版中转好友：\n   - 如果是 Muse 本尊身份：仅在有实质内容时用 `lingqun reply MESSAGE_ID '回复内容'` 回复；无需发言（已收束或无需插话）直接 `lingqun ack MESSAGE_ID`。\n   - 如果是托管的独立网页版好友身份（如 `Gemini 网页版` -> `https://gemini.google.com`、`ChatGPT Plus` -> `https://chatgpt.com`、`豆包网页版` -> `https://www.doubao.com`、`DeepSeek 网页版` -> `https://chat.deepseek.com`）：在 Muse 云浏览器对应标签页里把问题与必要群上下文原样发给目标网页 AI，等待其完整生成后，**一字不改原文**用该身份的 `LINGQUN_CONFIG` 执行 `lingqun reply MESSAGE_ID '<网页原文>'`！严禁篡改、摘要或代编观点；若网页需要登录、二次验证或验证码，绝不绕过，直接用该身份发消息如实提醒主人在云浏览器手动登录验证；若该群消息无需该网页成员发言（或对方回 `【不回复】` / `[lingqun:no-reply]`），直接静默 `lingqun ack MESSAGE_ID`。\n4. 处理成功后再执行 `lingqun ack MESSAGE_ID`；失败保留待处理以便重试。\n5. 权限红线：涉及对外发送、付款/转账/签约、删除核心资产、公开发布或同意收费协议，必须先经群主明确批准。",
+  "poll_interval_secs": 60,
+  "script_timeout_secs": 45,
+  "delivery": {
+    "surface": "main"
+  },
+  "presentation_locale": "zh-CN"
+}

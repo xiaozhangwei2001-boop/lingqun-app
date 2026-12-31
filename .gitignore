@@ -1,0 +1,26 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+dist/
+test-results/
+outputs/
+work/
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.server.env
+public/*-cli.tgz
+
+# Rendered media and distribution archives stay out of Git.
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.mkv
+*.avi
+*.zip
+*.tgz
+*.tar
+*.gz

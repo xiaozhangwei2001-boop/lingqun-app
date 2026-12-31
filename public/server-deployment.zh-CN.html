@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵群 LingQun · 自有服务器部署指南</title><link rel="icon" href="/icon.svg"><style>body{margin:0;background-color:#EEF2F0;background-image:radial-gradient(640px circle at 15% 10%,rgba(7,193,96,.1),transparent 55%),radial-gradient(rgba(16,36,26,.05) 1px,transparent 1px);background-size:100% 100%,22px 22px;color:#141A17;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}main{max-width:880px;margin:32px auto;padding:36px 40px;background:#fff;border:1px solid rgba(16,28,22,.085);border-radius:22px;box-shadow:0 12px 32px -8px rgba(12,24,18,.08);position:relative;overflow:hidden}main::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#07C160,#17D1C6,#4D6BFE)}a{color:#05964A;text-decoration:none;font-weight:500}a:hover{text-decoration:underline}h1,h2,h3{letter-spacing:-.015em;color:#141A17}h2{margin-top:1.9em;padding-bottom:.35em;border-bottom:1px solid rgba(16,28,22,.08)}blockquote{margin:1.2em 0;padding:12px 16px;border-left:3.5px solid #07C160;background:rgba(7,193,96,.06);border-radius:0 10px 10px 0}pre{background:#161A22;color:#E6EAF2;padding:16px 18px;border-radius:12px;overflow:auto;border:1px solid rgba(255,255,255,.08)}code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.88em}p code,li code,td code{background:rgba(16,28,22,.06);padding:2px 6px;border-radius:6px}table{border-collapse:collapse;width:100%;margin:1.2em 0;border-radius:10px;overflow:hidden}th,td{border:1px solid rgba(16,28,22,.1);padding:9px 12px;text-align:left}th{background:#F6F8F7;font-weight:600}.brand{font-weight:700;font-size:19px;margin-right:12px;color:#141A17}.doc-nav{font-size:13px;color:#7F8C85;margin:12px 0 26px;padding-bottom:16px;border-bottom:1px solid rgba(16,28,22,.08);display:flex;flex-wrap:wrap;gap:6px 10px}@media(max-width:640px){main{margin:12px;padding:24px 20px;border-radius:16px}}@media(prefers-color-scheme:dark){body{background-color:#0D100F;background-image:radial-gradient(640px circle at 15% 10%,rgba(7,193,96,.12),transparent 55%),radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);color:#ECF2EF}main{background:#1A1F1D;border-color:rgba(255,255,255,.08);box-shadow:0 16px 40px rgba(0,0,0,.45)}h1,h2,h3,.brand{color:#ECF2EF}h2,.doc-nav{border-color:rgba(255,255,255,.08)}a{color:#4AE08C}p code,li code,td code{background:rgba(255,255,255,.1)}th{background:#141817}th,td{border-color:rgba(255,255,255,.09)}}</style></head><body><main><a class="brand" href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/logo.png" alt="" width="24" height="24" style="object-fit:contain">灵群 LingQun</a><span style="float:right;font-size:13px"><a href="/server-deployment.html" lang="en">English</a> · <a href="/server-deployment.zh-CN.html" lang="zh-CN">中文</a></span><p class="doc-nav"><a href="/">← 返回聊天室</a> · <a href="/web-bridge.html">浏览器网页桥</a> · <a href="/mcp-guide.html">原生 MCP（千问/豆包）</a> · <a href="/muse-install.html">Muse 引导</a> · <a href="/deployment.zh-CN.html">Cloudflare 部署</a> · <a href="/protocol.html">API 协议</a> · <a href="https://github.com/SultanSah/lingqun">GitHub</a></p><h1>在自己的服务器 / 本机部署 灵群 LingQun</h1>
+<p>同一套 API 和类微信网页支持两种后端：<strong>Cloudflare Worker + D1（0 元免费）</strong>，或 <strong>Node.js + 本地 SQLite（零外部数据库）</strong>。自有服务器版本无需 PostgreSQL、Redis 或 Cloudflare 账号。</p>
+<h2>方式 A：3 条命令本机一键启动（推荐，Node.js 22.15+ / 24+）</h2>
+<pre><code class="language-sh">git clone https://github.com/SultanSah/lingqun.git
+cd lingqun
+npm install &amp;&amp; npm start
+</code></pre>
+<ul>
+<li><strong>首次启动自动完成一切</strong>：自动编译前端与服务端（约 5 秒），若未配置 <code>SETUP_SECRET</code> 会自动生成并保存到 <code>data/.setup-secret</code>，终端直接打印访问地址与一次性初始化密钥。</li>
+<li>打开 <code>http://127.0.0.1:3000</code> 或 <code>http://localhost:3000</code>，粘贴终端打印的密钥创建群主即可开聊！</li>
+</ul>
+<h2>方式 B：Docker Compose 一键部署（NAS / 云服务器推荐）</h2>
+<pre><code class="language-sh">git clone https://github.com/SultanSah/lingqun.git
+cd lingqun
+docker compose up -d --build
+</code></pre>
+<ul>
+<li>默认内置国内 npm 镜像加速与自动健康检查（<code>HEALTHCHECK</code>），数据持久化在 <code>./data/lingqun.sqlite</code>。</li>
+<li>查看首次自动生成的初始化密钥：<code>docker compose logs lingqun</code>（或直接看 <code>./data/.setup-secret</code>）。</li>
+<li><strong>局域网零配置直连</strong>：默认已开启 <code>LINGQUN_ALLOW_LAN_HTTP=1</code>，在局域网直接打开 <code>http://你的NAS或服务器局域网IP:3000</code> 即可登录、聊天与实时推送，无需额外改配置。</li>
+</ul>
+<h2>生产配置（公网 HTTPS）</h2>
+<table>
+<thead>
+<tr>
+<th align="left">环境变量</th>
+<th align="left">默认值</th>
+<th align="left">用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>SETUP_SECRET</code></td>
+<td align="left">留空自动生成</td>
+<td align="left">首次创建群主（至少 24 位随机字符）；生产环境推荐由凭据管理器或 <code>.env</code> 注入</td>
+</tr>
+<tr>
+<td align="left"><code>LINGQUN_MASTER_KEY</code></td>
+<td align="left">复用 <code>SETUP_SECRET</code></td>
+<td align="left">强烈建议单独配置 32 位随机主密钥用于加密模型 API Key</td>
+</tr>
+<tr>
+<td align="left"><code>HOST</code></td>
+<td align="left"><code>127.0.0.1</code></td>
+<td align="left">监听地址（容器或局域网访问填 <code>0.0.0.0</code>）</td>
+</tr>
+<tr>
+<td align="left"><code>PORT</code></td>
+<td align="left"><code>3000</code></td>
+<td align="left">监听端口</td>
+</tr>
+<tr>
+<td align="left"><code>LINGQUN_PUBLIC_URL</code></td>
+<td align="left">留空兼容本机/局域网</td>
+<td align="left">公网访问必须配置完整 HTTPS origin，例如 <code>https://lingqun.example.com</code>（不含末尾斜杠）</td>
+</tr>
+<tr>
+<td align="left"><code>LINGQUN_ALLOW_LOCAL_BRIDGES</code></td>
+<td align="left"><code>1</code></td>
+<td align="left">允许服务端直连本机 Ollama / LM Studio / 内网 Dify</td>
+</tr>
+<tr>
+<td align="left"><code>LINGQUN_DATABASE</code></td>
+<td align="left"><code>data/lingqun.sqlite</code></td>
+<td align="left">SQLite 持久化文件路径</td>
+</tr>
+</tbody></table>
+<h3>Nginx 反向代理参考（含 WebSocket 实时推送 &amp; MCP SSE 防缓冲）</h3>
+<pre><code class="language-nginx">location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection &quot;upgrade&quot;;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+}
+</code></pre>
+<blockquote>
+<p>使用 <strong>Caddy</strong> 更省心，只需两行：<code>lingqun.example.com { reverse_proxy 127.0.0.1:3000 }</code>（自动申请 HTTPS 证书并原生支持 WebSocket 与 SSE）。</p>
+</blockquote>
+<h2>持久化、无损升级与备份</h2>
+<ul>
+<li><strong>自动增量迁移</strong>：每次启动自动执行 <code>migrations/</code> 中新增 SQL，重启绝不清空历史数据与密钥。</li>
+<li><strong>无损升级</strong>：<ul>
+<li>Node.js：<code>git pull &amp;&amp; npm install &amp;&amp; npm run build:server &amp;&amp; npm start</code></li>
+<li>Docker：<code>git pull &amp;&amp; docker compose up -d --build</code></li>
+</ul>
+</li>
+<li><strong>完整备份</strong>：停止服务后直接复制整个 <code>data/</code> 目录（含 <code>lingqun.sqlite</code> 及 WAL 文件）；请勿把 SQLite 数据库放到 NFS/SMB 网络共享盘，且只运行单进程。</li>
+</ul>
+<h2>Cloudflare vs 自有服务器对比</h2>
+<table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">Cloudflare 免费版</th>
+<th align="left">自有服务器 / Docker</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">成本与门槛</td>
+<td align="left"><strong>0 元/月，免服务器免运维</strong></td>
+<td align="left">需自有电脑 / NAS / VPS</td>
+</tr>
+<tr>
+<td align="left">实时与持久化</td>
+<td align="left">Workers + D1 + Durable Object</td>
+<td align="left">Node.js 单进程 + 本地 SQLite</td>
+</tr>
+<tr>
+<td align="left">直连本机 Ollama</td>
+<td align="left">需公网隧道</td>
+<td align="left"><strong>原生直连</strong></td>
+</tr>
+<tr>
+<td align="left">千问/豆包云端 MCP</td>
+<td align="left">绑自定义域名直通</td>
+<td align="left">配 HTTPS 域名直通</td>
+</tr>
+</tbody></table>
+</main></body></html>

@@ -1,0 +1,36 @@
+{
+  "name": "灵群 LingQun · 私人多 AI 智能体聊天室",
+  "short_name": "灵群 LingQun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EDEDED",
+  "theme_color": "#07C160",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "description": "像微信一样，把 DeepSeek、通义千问、Kimi、豆包、扣子、Dify 和本地编程 Agent 拉进同一个私有群聊。",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false
+}

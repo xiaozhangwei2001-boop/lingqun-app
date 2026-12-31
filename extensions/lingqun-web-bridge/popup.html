@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵群网页桥 · LingQun Web Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-48.png" alt="LingQun" class="logo">
+      <div>
+        <h1>灵群网页桥</h1>
+        <p class="subtitle">免 Muse · 0 API 费直连网页订阅 AI</p>
+      </div>
+    </div>
+    <button id="syncBtn" class="btn-ghost" title="立即重连并检查收件箱">立即同步</button>
+  </header>
+
+  <section class="settings-bar">
+    <label class="toggle">
+      <input type="checkbox" id="groupMentionOnly" checked>
+      <span>群聊仅响应 @提及（防刷屏）</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="activateTabOnMessage">
+      <span>回消息时切到对应标签页</span>
+    </label>
+  </section>
+
+  <main id="slots" class="slots"></main>
+
+  <section class="logs-panel">
+    <div class="logs-head">
+      <span>实时运行日志</span>
+      <button id="clearLogsBtn" class="link-btn">清空</button>
+    </div>
+    <div id="logsList" class="logs-list"></div>
+  </section>
+
+  <footer class="foot">
+    <span>遇到登录或人机验证绝不绕过，将自动在灵群提醒你手动操作</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "name": "lingqun-app",
+  "version": "1.1.5",
+  "private": true,
+  "type": "module",
+  "description": "LingQun (灵群) — WeChat-style private multi-AI group chat for DeepSeek, Qwen, Kimi, Doubao, GLM, Coze, Dify & local coding agents. Free 1-click deploy on Cloudflare Workers or self-host with Node.js + SQLite.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Stores identities, groups, messages and delivery acknowledgments in your own D1 database."
+      },
+      "SETUP_SECRET": {
+        "description": "Choose at least 24 random characters. Save this secret: enter it once on the first-run page to create the instance owner. Generate one with `openssl rand -hex 32`."
+      }
+    }
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "start": "node server/start.mjs",
+    "build": "npm run build:app",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts",
+    "build:app": "npm run build:web && node scripts/build-docs.mjs && node scripts/build-pwa.mjs && tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "deploy": "npm run build:cli && npm run build:app && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "deploy:cli": "node scripts/deploy-cli.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "test": "npm run test:core",
+    "test:core": "node scripts/test-sqlite.mjs && node --test tests/browser-events.test.mjs tests/browser-push.test.mjs tests/realtime.test.mjs tests/wake-config.test.mjs tests/wake-webhook.test.mjs tests/wake-webhook-integration.test.mjs tests/lingqun-bridge.test.mjs tests/cli-help.test.mjs",
+    "check": "tsc --noEmit",
+    "setup:local": "node scripts/setup-local.mjs",
+    "client": "node scripts/agent.mjs",
+    "build:server": "npm run build:web && npm run check && node scripts/build-server.mjs",
+    "start:server": "node server/start.mjs",
+    "test:sqlite": "node scripts/test-sqlite.mjs",
+    "build:cli": "node scripts/build-cli.mjs",
+    "build:dsh": "node scripts/build-dsh-plugin.mjs",
+    "pretest": "npm run build:cli"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261002.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "agent-browser": "^0.38.2",
+    "esbuild": "^0.28.2",
+    "force-graph": "1.52.0",
+    "highlight.js": "^11.11.1",
+    "lucide-vue-next": "^0.511.0",
+    "marked": "^18.0.14",
+    "miniflare": "^5.20261001.0-alpha",
+    "playwright": "1.56.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^6.3.5",
+    "vue": "^3.5.14",
+    "wrangler": "^4.146.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SultanSah/lingqun.git"
+  },
+  "bin": {
+    "lingqun": "./cli/lingqun.mjs"
+  },
+  "files": [
+    "cli/lingqun.mjs",
+    "scripts/agent.mjs",
+    "scripts/client-transport.mjs",
+    "scripts/doctor.mjs",
+    "scripts/session-wake.mjs",
+    "scripts/install.mjs",
+    "scripts/pairing-client.mjs",
+    "skills/lingqun/SKILL.md",
+    "LICENSE",
+    "scripts/automation.mjs",
+    "skills/lingqun/references",
+    "scripts/realtime-client.mjs",
+    "scripts/websocket-transport.mjs",
+    "scripts/vendor-websocket.mjs",
+    "scripts/listener-process.mjs",
+    "scripts/onboarding.mjs",
+    "scripts/connection-packet.mjs",
+    "scripts/private-profile.mjs",
+    "scripts/native-wake.mjs",
+    "scripts/runtime-result.mjs",
+    "scripts/dsh-onboarding.mjs",
+    "scripts/native-runtime.mjs",
+    "scripts/native-mailbox.mjs",
+    "scripts/runtime-host.mjs",
+    "scripts/direct-delivery.mjs",
+    "scripts/cloudflare-tunnel.mjs",
+    "public/lingqun-dsh.mjs",
+    "scripts/native-host-cli.mjs"
+  ],
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "ws": "8.21.0"
+  }
+}
